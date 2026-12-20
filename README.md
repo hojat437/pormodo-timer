@@ -1,70 +1,77 @@
-# Getting Started with Create React App
+# Tempo — Pomodoro Timer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Tempo is a focused, responsive Pomodoro timer for planning work sessions, taking breaks, and keeping track of progress. It runs in the browser and saves timer state, tasks, session history, and preferences locally.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Focus, short break, and long break sessions (25, 5, and 15 minutes).
+- Accurate countdown based on real timestamps, including after switching tabs or refreshing the page.
+- Automatic short break recommendations and a long break after every four completed focus sessions.
+- Start, pause, resume, reset, and safe session mode switching.
+- Create, edit, complete, delete, and select tasks for a focus session.
+- Statistics for daily and weekly focus, completed tasks, and recent session history.
+- Persistent dark and light themes, completion sounds, and optional browser notifications.
+- Responsive layout with reduced-motion support.
 
-### `npm start`
+## Getting started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Requirements
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Node.js and npm
 
-### `npm test`
+### Install and run
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone <https://github.com/hojat437/pormodo-timer.git>
+cd <repository-directory>
+npm install
+npm run dev
+```
 
-### `npm run build`
+Open [http://localhost:3000](http://localhost:3000). The development server reloads when source files change.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+`npm start` runs the same development server.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Available scripts
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server. |
+| `npm start` | Start the development server. |
+| `npm test` | Run the Jest and React Testing Library test suite. |
+| `npm run build` | Create an optimized production build in `build/`. |
 
-### `npm run eject`
+## Project structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```text
+src/
+├── components/       # Timer, tasks, session, statistics, and shared UI
+├── context/          # Shared Pomodoro state and actions
+├── hooks/            # Timer behavior
+├── pages/            # Home and statistics views
+├── services/         # Local storage, sound, and browser notifications
+├── utils/            # Timer constants and time formatting
+├── App.js            # Application shell and page selection
+└── index.js          # React entry point
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Data and privacy
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Tempo stores its data in the browser's LocalStorage. Tasks, session history, timer state, and preferences stay in that browser and are not sent to a server. Clearing site data removes the saved information.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Browser notifications require permission. Sound playback depends on browser audio support and settings.
 
-## Learn More
+## Production build
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm run build
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Deploy the generated `build/` directory to a static hosting provider. Configure the host to serve `index.html` for the application route.
 
-### Code Splitting
+## Tech stack
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- React 19
+- Create React App (`react-scripts`)
+- JavaScript and CSS
+- Jest and React Testing Library
